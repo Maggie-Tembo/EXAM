@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+
+    function calculateDiscount(price, customerType, isHoliday) {
+        const regular = 0.05;
+        const member = 0.1;
+        const VIP = 0.2;
+        let discount = 0;
+        if (price < 5000) {
+            console.log("No discount: price less than 5000");
+            return price;
+        }
+        if (customerType === 'regular') {
+            discount = regular;
+        } else if (customerType === 'member') {
+            discount = member;
+        } else if (customerType === 'vip') {
+            discount = VIP;
+        }
+        if (isHoliday) {
+            discount += 0.05;
+        }
+        const finalPrice = price * (1 - discount);
+        console.log("Final price: " + finalPrice);
+        return finalPrice;
+    }
+ 
+   </script> 
+</body>
+</html>
