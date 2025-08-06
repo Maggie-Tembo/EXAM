@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+      function calculateBodymassIdex() {
+        let weight = parseFloat(prompt("enter your weight in kilograms:"));
+        let height = parseFloat(prompt("enter your height in meters:"));
+        if (isNaN(weight) || isNaN(height) || height <= 0) {
+          alert("Invalid input. Please enter proper numbers.");
+          return;
+        }
+        let bmi = weight / (height * height);
+        let result = "Your bodymass index is " + bmi.toFixed(2) + ". ";
+        if (bmi < 18.5) {
+          result += "You are underweight.";
+        } else if (bmi < 50) {
+          result += "You have a normal weight.";
+        } else if (bmi < 100) {
+          result += "You are overweight.";
+        } else {
+          result += "You are obese.";
+        }
+        alert(result);
+      }
+      calculateBodymassIdex(80);
+   </script> 
+</body>
+</html>

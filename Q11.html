@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    const post = {
+    orderid: "ORD-2025-00456",
+    customer:[{id:"CUST-1001"name:"joe doe",email:"joe.doe@}]
+   
+    content: [
+        {mediaType: "image", mediaUrl: "https://url.net/123/pic3.jpg"},
+        {mediaType: "video", mediaUrl: "https://url.net/123/pic4.jpg"}
+    ],
+    engagements: {
+        likes: 254,
+        loves: 34,
+        haha: 67,
+        wow: 23,
+        sad: 0,
+        angry: 0,
+        shares: 45
+    },
+    comments: [
+        {id: "c767", userId: "uytutyt6", text: "Gojasi wa kwathu!", timestamp: "2025-08-04T09:15:00Z"},
+        {id: "c768", userId: "yyytywe", text: "Looking great my dear!", timestamp: "2025-08-04T09:15:00Z"}
+    ],
+    privacy: "public",
+    createdAt: "2025-08-04T08:30:00Z",
+    updatedAt: "2025-08-04T09:00:00Z",
+    tags: ["Alice Wawukali", "James Wantali", "Peter Woyera"]
+};
+
+// Class object
+class Post {
+    constructor(id, author, content, engagements, comments, privacy, createdAt, updatedAt, tags) {
+        this.id = id;
+        this.author = author;
+        this.content = content;
+        this.engagements = engagements;
+        this.comments = comments;
+        this.privacy = privacy;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.tags = tags;
+    }
+}
+
+const postClass = new Post(
+    123456789,
+    {
+        userId: "ugyy7gh7",
+        name: "John Doe",
+        profilePicture: "https://url.net/123/pic.jpg"
+    },
+    [
+        {mediaType: "image", mediaUrl: "https://url.net/123/pic3.jpg"},
+        {mediaType: "video", mediaUrl: "https://url.net/123/pic4.jpg"}
+    ],
+    {
+        likes: 254,
+        loves: 34,
+        haha: 67,
+        wow: 23,
+        sad: 0,
+        angry: 0,
+        shares: 45
+    },
+    [
+        {id: "c767", userId: "uytutyt6", text: "Gojasi wa kwathu!", timestamp: "2025-08-04T09:15:00Z"},
+        {id: "c768", userId: "yyytywe", text: "Looking great my dear!", timestamp: "2025-08-04T09:15:00Z"}
+    ],
+    "public",
+    "2025-08-04T08:30:00Z",
+    "2025-08-04T09:00:00Z",
+    ["Alice Wawukali", "James Wantali", "Peter Woyera"]
+);
+
+// Function constructor
+function PostFunc(id, author, content, engagements, comments, privacy, createdAt, updatedAt, tags) {
+    this.id = id;
+    this.author = author;
+    this.content = content;
+    this.engagements = engagements;
+    this.comments = comments;
+    this.privacy = privacy;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+    this.tags = tags;
+}
+
+const postFunc = new PostFunc(
+    123456789,
+    {
+        userId: "ugyy7gh7",
+        name: "John Doe",
+        profilePicture: "https://url.net/123/pic.jpg"
+    },
+    [
+        {mediaType: "image", mediaUrl: "https://url.net/123/pic3.jpg"},
+        {mediaType: "video", mediaUrl: "https://url.net/123/pic4.jpg"}
+    ],
+    {
+        likes: 254,
+        loves: 34,
+        haha: 67,
+        wow: 23,
+        sad: 0,
+        angry: 0,
+        shares: 45
+    },
+    [
+        {id: "c767", userId: "uytutyt6", text: "Gojasi wa kwathu!", timestamp: "2025-08-04T09:15:00Z"},
+        {id: "c768", userId: "yyytywe", text: "Looking great my dear!", timestamp: "2025-08-04T09:15:00Z"}
+    ],
+    "public",
+    "2025-08-04T08:30:00Z",
+    "2025-08-04T09:00:00Z",
+    ["Alice Wawukali", "James Wantali", "Peter Woyera"]
+);
+//updating objects
+// update-post.js
+// Add a new comment
+post.comments.push({
+    id: "c769",
+    userId: "newuser123",
+    text: "Great post!",
+    timestamp: new Date().toISOString()
+});
+
+// Increment likes
+post.engagements.likes++;
+
+// Delete one tag
+delete post.tags[0]; // or post.tags.shift();
+
+console.log(post);
+// json conversion
+// json-conversion.js
+// Convert to JSON
+const postJSON = JSON.stringify(post);
+console.log(postJSON);
+
+// Convert back to JS object
+const postObj = JSON.parse(postJSON);
+console.log(postObj);
+/*
+</script>
+</body>
+</html>
